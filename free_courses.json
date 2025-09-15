@@ -1,0 +1,74 @@
+[
+  {
+    "category": "Programming Fundamentals",
+    "title": "JavaScript Algorithms and Data Structures",
+    "provider": "freeCodeCamp",
+    "description": "A 300-hour comprehensive course covering basic JavaScript, ES6, regular expressions, debugging, data structures, and algorithms.",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=freeCodeCamp",
+    "link": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/"
+  },
+  {
+    "category": "Web Development",
+    "title": "Full Stack Foundations",
+    "provider": "The Odin Project",
+    "description": "The best starting point for aspiring web developers. This comprehensive path covers everything you need to build real, working websites.",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=The+Odin+Project",
+    "link": "https://www.theodinproject.com/paths/foundations/courses/foundations"
+  },
+  {
+    "category": "AI & Machine Learning",
+    "title": "Machine Learning for Everybody",
+    "provider": "University of Washington (Coursera)",
+    "description": "Learn the core concepts of machine learning including classification, clustering, and information retrieval. (Free to Audit)",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=Coursera",
+    "link": "https://www.coursera.org/learn/machine-learning-for-everyone"
+  },
+  {
+    "category": "Career Skills",
+    "title": "How to Write a Resume",
+    "provider": "LinkedIn Learning",
+    "description": "Learn how to write a resume that gets you in the door. Discover how to tell your story and highlight your best professional qualities.",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=LinkedIn+Learning",
+    "link": "https://www.linkedin.com/learning/writing-a-resume-2019/"
+  },
+  {
+    "category": "Digital Marketing",
+    "title": "Fundamentals of Digital Marketing",
+    "provider": "Google Digital Garage",
+    "description": "Master the basics of digital marketing with our free, IAB-accredited course. 26 modules to explore, all created by Google trainers.",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=Google+Digital+Garage",
+    "link": "https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing"
+  },
+  {
+    "category": "UI/UX Design",
+    "title": "Foundations of User Experience (UX) Design",
+    "provider": "Google (Coursera)",
+    "description": "This is the first of seven courses that will equip you with the skills needed to apply to entry-level jobs in UX design. (Free to Audit)",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=Google+UX",
+    "link": "https://www.coursera.org/learn/foundations-user-experience-design"
+  },
+  {
+    "category": "Data Science",
+    "title": "Introduction to Python",
+    "provider": "DataCamp",
+    "description": "Master the basics of data analysis with Python in this introductory course, including Python lists, functions, and packages.",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=DataCamp",
+    "link": "https://www.datacamp.com/courses/intro-to-python-for-data-science"
+  },
+  {
+    "category": "Cloud Computing",
+    "title": "Introduction to Cloud Computing",
+    "provider": "IBM (edX)",
+    "description": "This course introduces you to the core concepts of cloud computing, its history, emerging trends, and main service providers.",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=IBM+Cloud",
+    "link": "https://www.edx.org/course/introduction-to-cloud-computing-4"
+  },
+  {
+    "category": "Soft Skills",
+    "title": "Learning to Learn",
+    "provider": "McMaster University (Coursera)",
+    "description": "One of the world's most popular online courses. Learn about how the brain uses two very different learning modes and how it encapsulates information.",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=Learning+to+Learn",
+    "link": "https://www.coursera.org/learn/learning-how-to-learn"
+  }
+]

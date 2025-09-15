@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Courses | CareerAI</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Base "Career Blueprint" Theme --- */
+        :root {
+            --primary-color: #00BFFF; /* Electric Cyan */
+            --dark-color: #0d1117;
+            --card-color: #161b22;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-color: #c9d1d9;
+            --text-color-darker: #8b949e;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            background-color: var(--dark-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* --- Reusable Navbar --- */
+        .navbar {
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .navbar .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: #fff; }
+        .navbar .nav-links { list-style: none; display: flex; gap: 2.5rem; margin: 0; }
+        .navbar .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 600; transition: color 0.3s ease; }
+        .navbar .nav-links a:hover { color: var(--primary-color); }
+        
+        /* --- Page Header --- */
+        .page-header {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .page-header h1 { font-size: 3rem; color: #fff; margin: 0 0 0.5rem 0; }
+        .page-header p { font-size: 1.1rem; color: var(--text-color-darker); max-width: 600px; margin: 0 auto; }
+        
+        /* --- Upgraded Course Grid Styles --- */
+        #course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            padding-bottom: 5rem;
+        }
+        
+        .course-card {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            text-decoration: none; /* For the <a> tag */
+            color: inherit;
+            overflow: hidden; /* Important for thumbnail zoom effect */
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-thumbnail {
+            width: 100%;
+            aspect-ratio: 16 / 9; /* Enforces a consistent shape */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.4s ease;
+        }
+        
+        .course-card:hover .card-thumbnail {
+            transform: scale(1.05); /* Zoom effect on hover */
+        }
+        
+        .course-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(5px);
+            color: var(--primary-color);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Makes card content fill the space */
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin: 0 0 0.5rem 0;
+        }
+        
+        .card-content .course-provider {
+            color: var(--text-color-darker);
+            font-size: 0.9rem;
+            margin: 0 0 1rem 0;
+            flex-grow: 1; /* Pushes the provider text to the bottom */
+        }
+
+        .card-content .course-desc {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .view-course-footer {
+            margin-top: auto; /* Pushes footer to the bottom */
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Reusable Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">CareerAI</a>
+            <ul class="nav-links">
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="free_courseplan.html">Free Courses</a></li>
+                <li><a href="resume.html">Resume Builder</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <header class="page-header">
+            <h1>Free Career-Building Courses</h1>
+            <p>A curated list of high-quality, free courses from top providers to help you learn new skills and advance your career.</p>
+        </header>
+
+        <div id="course-grid">
+            <!-- Courses will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchCourses();
+        });
+
+        async function fetchCourses() {
+            const courseGrid = document.getElementById('course-grid');
+            try {
+                const response = await fetch('free_courses.json');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const courses = await response.json();
+                displayCourses(courses);
+            } catch (error) {
+                console.error("Could not fetch courses:", error);
+                courseGrid.innerHTML = `<p style="color: #ff4d4d; text-align: center;">Failed to load courses. Please try again later.</p>`;
+            }
+        }
+
+        function displayCourses(courses) {
+            const courseGrid = document.getElementById('course-grid');
+            if (courses.length === 0) {
+                courseGrid.innerHTML = "<p>No courses available at the moment.</p>";
+                return;
+            }
+
+            const courseHTML = courses.map(course => `
+                <a href="${course.link}" target="_blank" rel="noopener noreferrer" class="course-card">
+                    <div class="card-thumbnail" style="background-image: url('${course.thumbnail}')">
+                        <span class="course-category">${course.category}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>${course.title}</h3>
+                        <p class="course-desc">${course.description}</p>
+                        <div class="view-course-footer">
+                            <span>View Course by ${course.provider}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+            
+            courseGrid.innerHTML = courseHTML;
+        }
+
+    </script>
+</body>
+</html>

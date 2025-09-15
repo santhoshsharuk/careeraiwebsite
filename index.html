@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Platform | Land Your Dream Job</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- p5.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+</head>
+<body>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">CareerAI</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="free_courseplan.html">Course Plan</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-secondary">Log In</a>
+                <a href="#" class="btn btn-primary">Sign Up for Free</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <!-- This is where the p5.js canvas will be injected -->
+        <div id="p5-canvas-container"></div>
+        <div class="hero-content">
+            <h1>Land Your Dream Job Faster with AI</h1>
+            <p>Stop guessing what recruiters want. Our platform helps you build an ATS-friendly resume, write compelling cover letters, and optimize your LinkedIn profile in minutes.</p>
+            <a href="#" class="btn btn-primary btn-large">Get Started for Free</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2>Your All-in-One Toolkit for a Successful Job Hunt</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <img src="./icon/icons8-resume-50.png" alt="Resume Icon">
+                        <h3>AI Resume Builder</h3>
+                        <p>Instantly create a professional, ATS-optimized resume. Choose from recruiter-approved templates and let our AI generate impactful bullet points.</p>
+                    </div>
+                    <div class="feature-card">
+                        <img src="./icon/icons8-scanner-80.png" alt="Scanner Icon">
+                        <h3>ATS Resume Scanner</h3>
+                        <p>Scan your resume against any job description to see how well you match. Our tool identifies missing keywords and formatting issues.</p>
+                    </div>
+                    <div class="feature-card">
+                         <img src="./icon/icons8-letter-50.png" alt="Cover Letter Icon">
+                        <h3>AI Cover Letter Generator</h3>
+                        <p>Generate a personalized and professional cover letter in seconds. Our AI analyzes the job description to tailor your letter perfectly.</p>
+                    </div>
+                     <div class="feature-card">
+                        <img src="./icon/icons8-linkedin-48.png" alt="LinkedIn Icon">
+                        <h3>LinkedIn Optimization</h3>
+                        <p>Turn your LinkedIn profile into a powerful career tool. Our AI provides a step-by-step checklist to improve your visibility to recruiters.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web App Launching Soon Section -->
+        <section class="launching-soon">
+            <div class="container launch-content">
+                <div class="launch-text">
+                    <h2>A Smarter Way to Manage Your Job Search is Coming</h2>
+                    <p>Our new web app will bring all our powerful AI tools into a single, intuitive dashboard. Track your applications, get real-time feedback, and stay organized.</p>
+                    <form class="waitlist-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Join the Waitlist</button>
+                    </form>
+                </div>
+                <div class="launch-image">
+                    <img src="https://via.placeholder.com/450x300/34495E/FFFFFF?text=App+Dashboard" alt="Web App Dashboard Preview">
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Your p5.js sketch file -->
+    <script src="sketch.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | CareerAI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Base "Career Blueprint" Theme --- */
+        :root {
+            --primary-color: #00BFFF;
+            --dark-color: #0d1117;
+            --card-color: #161b22;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-color: #c9d1d9;
+            --text-color-darker: #8b949e;
+            --font-family: 'Inter', sans-serif;
+        }
+        body { font-family: var(--font-family); margin: 0; background-color: var(--dark-color); color: var(--text-color); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { padding: 1rem 0; position: sticky; top: 0; z-index: 1000; background: rgba(13, 17, 23, 0.7); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .navbar .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: #fff; }
+        .navbar .nav-links { list-style: none; display: flex; gap: 2.5rem; margin: 0; }
+        .navbar .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 600; transition: color 0.3s ease; }
+        .navbar .nav-links a:hover { color: var(--primary-color); }
+        .page-header { text-align: center; padding: 4rem 0; }
+        .page-header h1 { font-size: 3rem; color: #fff; margin: 0 0 0.5rem 0; }
+        .page-header p { font-size: 1.1rem; color: var(--text-color-darker); max-width: 600px; margin: 0 auto; }
+        
+        /* --- Blog Grid Styles --- */
+        #blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            padding-bottom: 5rem;
+        }
+        .post-card {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            text-decoration: none; color: inherit;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .card-thumbnail {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-size: cover; background-position: center;
+        }
+        .card-content { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .post-category { color: var(--primary-color); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .card-content h3 { font-size: 1.3rem; color: #fff; margin: 0 0 1rem 0; }
+        .card-content .post-excerpt { font-size: 0.95rem; line-height: 1.5; flex-grow: 1; margin-bottom: 1rem; }
+        .post-meta { font-size: 0.8rem; color: var(--text-color-darker); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">CareerAI</a>
+            <ul class="nav-links">
+                <li><a href="free_courseplan.html">Free Courses</a></li>
+                <li><a href="resume.html">Resume Builder</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <header class="page-header">
+            <h1>The CareerAI Blog</h1>
+            <p>Expert advice on resume writing, interview preparation, and career growth to help you land your dream job.</p>
+        </header>
+
+        <div id="blog-grid">
+            <!-- Blog posts will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchPosts();
+        });
+
+        async function fetchPosts() {
+            const blogGrid = document.getElementById('blog-grid');
+            try {
+                const response = await fetch('blog_posts.json');
+                const posts = await response.json();
+                displayPosts(posts);
+            } catch (error) {
+                console.error("Could not fetch blog posts:", error);
+                blogGrid.innerHTML = `<p style="color: #ff4d4d;">Failed to load posts.</p>`;
+            }
+        }
+
+        function displayPosts(posts) {
+            const blogGrid = document.getElementById('blog-grid');
+            blogGrid.innerHTML = posts.map(post => `
+                <a href="post.html?slug=${post.slug}" class="post-card">
+                    <div class="card-thumbnail" style="background-image: url('${post.thumbnail}')"></div>
+                    <div class="card-content">
+                        <span class="post-category">${post.category}</span>
+                        <h3>${post.title}</h3>
+                        <p class="post-excerpt">${post.excerpt}</p>
+                        <div class="post-meta">
+                            <span>By ${post.author}</span> | <span>${post.date}</span>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

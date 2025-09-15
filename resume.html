@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- html2pdf.js for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* --- Global Styles & "Career Blueprint" Theme --- */
+        :root {
+            --primary-color: #00BFFF; /* Electric Cyan */
+            --dark-color: #0d1117;
+            --card-color: #161b22;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-color: #c9d1d9;
+            --text-color-darker: #8b949e;
+            --font-body: 'Inter', sans-serif;
+            --font-serif: 'Lora', serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            margin: 0;
+            background-color: var(--dark-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background: var(--card-color);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        main {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        /* --- Editor Panel (The Form) --- */
+        #editor-panel {
+            width: 40%;
+            padding: 1.5rem;
+            background: var(--card-color);
+            overflow-y: auto;
+            border-right: 1px solid var(--border-color);
+        }
+
+        #editor-panel h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--dark-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .dynamic-item {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--dark-color);
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: var(--dark-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: #30363d;
+        }
+        
+        .btn-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- Preview Panel --- */
+        #preview-panel {
+            width: 60%;
+            padding: 2rem;
+            background: #30363d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+        }
+        
+        #controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            width: 210mm; /* A4 width */
+            justify-content: space-between;
+        }
+        
+        #controls select {
+            padding: 0.5rem;
+            background: var(--dark-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        #resume-preview {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            color: #333;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            padding: 1in;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        /* --- TEMPLATE STYLES --- */
+        .resume-content {
+            font-size: 11pt;
+            line-height: 1.4;
+        }
+
+        /* Template 1: Classic Professional */
+        .template1 .resume-header { text-align: center; margin-bottom: 2rem; }
+        .template1 .resume-header h1 { margin: 0; font-family: var(--font-serif); font-size: 28pt; color: #111;}
+        .template1 .resume-header p { margin: 5px 0; font-size: 11pt; }
+        .template1 .contact-info { display: flex; justify-content: center; gap: 20px; }
+        .template1 .resume-section { margin-bottom: 1.5rem; }
+        .template1 .resume-section h2 { font-family: var(--font-serif); font-size: 14pt; color: #333; border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-bottom: 1rem; }
+        .template1 .job, .template1 .school { margin-bottom: 1rem; }
+        .template1 h3 { font-size: 12pt; margin: 0; }
+        .template1 .job-title { float: right; font-style: italic; }
+        .template1 .date { font-size: 10pt; color: #555; margin: 2px 0; }
+        .template1 .summary, .template1 ul, .template1 .skills { font-size: 11pt; }
+        
+        /* Template 2: Modern Two-Column */
+        .template2 { display: flex; gap: 2rem; }
+        .template2 .main-content { flex: 2; }
+        .template2 .sidebar { flex: 1; }
+        .template2 .resume-header h1 { font-family: var(--font-body); font-size: 26pt; font-weight: 700; margin: 0; color: #111; }
+        .template2 .resume-header .job-title-preview { font-size: 14pt; color: var(--primary-color); margin: 5px 0 1rem 0; font-weight: 500; }
+        .template2 .resume-section h2 { font-size: 13pt; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-bottom: 1rem; }
+        .template2 .sidebar .resume-section h2 { font-size: 12pt; }
+        .template2 .job, .template2 .school { margin-bottom: 1rem; }
+        .template2 h3 { font-size: 12pt; margin: 0; }
+        .template2 .job-title { float: right; font-weight: normal; }
+        .template2 .date { font-size: 10pt; color: #555; margin: 2px 0; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AI Resume Builder</h1>
+    </header>
+    
+    <main>
+        <!-- EDITOR PANEL (FORM) -->
+        <div id="editor-panel">
+            <div class="form-section">
+                <h2>Personal Details</h2>
+                <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" placeholder="John Doe"></div>
+                <div class="form-group"><label for="job-title-input">Job Title</label><input type="text" id="job-title-input" placeholder="Software Engineer"></div>
+                <div class="form-group"><label for="phone">Phone</label><input type="text" id="phone" placeholder="(123) 456-7890"></div>
+                <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="john.doe@email.com"></div>
+                <div class="form-group"><label for="linkedin">LinkedIn</label><input type="text" id="linkedin" placeholder="linkedin.com/in/johndoe"></div>
+            </div>
+
+            <div class="form-section">
+                <h2>Professional Summary</h2>
+                <div class="form-group"><textarea id="summary" placeholder="A brief summary of your skills and experience..."></textarea></div>
+            </div>
+
+            <div class="form-section">
+                <h2>Work Experience</h2>
+                <div id="experience-list">
+                    <!-- Dynamic experience items will be added here -->
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="addExperience()">+ Add Experience</button>
+            </div>
+            
+            <div class="form-section">
+                <h2>Education</h2>
+                <div id="education-list">
+                    <!-- Dynamic education items will be added here -->
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="addEducation()">+ Add Education</button>
+            </div>
+
+            <div class="form-section">
+                <h2>Skills</h2>
+                <div class="form-group"><textarea id="skills" placeholder="List your key skills, separated by commas..."></textarea></div>
+            </div>
+        </div>
+
+        <!-- PREVIEW PANEL -->
+        <div id="preview-panel">
+            <div id="controls">
+                <select id="template-selector" onchange="changeTemplate()">
+                    <option value="template1">Classic Professional</option>
+                    <option value="template2">Modern Two-Column</option>
+                </select>
+                <button id="download-pdf" class="btn btn-primary">Download as PDF</button>
+            </div>
+            <div id="resume-preview">
+                <!-- Resume content will be generated here by JS -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add one initial section for experience and education
+            addExperience();
+            addEducation();
+
+            // Setup all event listeners
+            setupEventListeners();
+            
+            // Initial render
+            updatePreview();
+        });
+
+        let experienceCount = 0;
+        let educationCount = 0;
+
+        function setupEventListeners() {
+            // Listen to all inputs and textareas
+            document.querySelectorAll('#editor-panel input, #editor-panel textarea').forEach(input => {
+                input.addEventListener('input', updatePreview);
+            });
+            // Attach PDF download listener
+            document.getElementById('download-pdf').addEventListener('click', generatePDF);
+        }
+
+        function addExperience() {
+            experienceCount++;
+            const list = document.getElementById('experience-list');
+            const item = document.createElement('div');
+            item.className = 'dynamic-item';
+            item.innerHTML = `
+                <button class="btn-remove" onclick="this.parentElement.remove(); updatePreview();">&times;</button>
+                <div class="form-group"><label>Company</label><input type="text" class="experience-company" oninput="updatePreview()"></div>
+                <div class="form-group"><label>Role</label><input type="text" class="experience-role" oninput="updatePreview()"></div>
+                <div class="form-group"><label>Dates</label><input type="text" class="experience-dates" placeholder="e.g., Jan 2022 - Present" oninput="updatePreview()"></div>
+                <div class="form-group"><label>Description</label><textarea class="experience-desc" placeholder="- Achieved X by doing Y..." oninput="updatePreview()"></textarea></div>
+            `;
+            list.appendChild(item);
+            updatePreview();
+        }
+
+        function addEducation() {
+            educationCount++;
+            const list = document.getElementById('education-list');
+            const item = document.createElement('div');
+            item.className = 'dynamic-item';
+            item.innerHTML = `
+                <button class="btn-remove" onclick="this.parentElement.remove(); updatePreview();">&times;</button>
+                <div class="form-group"><label>School</label><input type="text" class="education-school" oninput="updatePreview()"></div>
+                <div class="form-group"><label>Degree</label><input type="text" class="education-degree" oninput="updatePreview()"></div>
+                <div class="form-group"><label>Dates</label><input type="text" class="education-dates" placeholder="e.g., Sept 2018 - May 2022" oninput="updatePreview()"></div>
+            `;
+            list.appendChild(item);
+            updatePreview();
+        }
+
+        function changeTemplate() {
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const resumePreview = document.getElementById('resume-preview');
+            const template = document.getElementById('template-selector').value;
+
+            // Gather all form data
+            const data = {
+                name: document.getElementById('name').value,
+                jobTitle: document.getElementById('job-title-input').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                linkedin: document.getElementById('linkedin').value,
+                summary: document.getElementById('summary').value,
+                skills: document.getElementById('skills').value.split(',').map(s => s.trim()).filter(Boolean),
+                experience: Array.from(document.querySelectorAll('#experience-list .dynamic-item')).map(item => ({
+                    company: item.querySelector('.experience-company').value,
+                    role: item.querySelector('.experience-role').value,
+                    dates: item.querySelector('.experience-dates').value,
+                    desc: item.querySelector('.experience-desc').value.split('\n').map(line => `<li>${line}</li>`).join('')
+                })),
+                education: Array.from(document.querySelectorAll('#education-list .dynamic-item')).map(item => ({
+                    school: item.querySelector('.education-school').value,
+                    degree: item.querySelector('.education-degree').value,
+                    dates: item.querySelector('.education-dates').value
+                }))
+            };
+
+            // Generate HTML based on the selected template
+            let html = '';
+            if (template === 'template1') {
+                html = generateTemplate1(data);
+            } else if (template === 'template2') {
+                html = generateTemplate2(data);
+            }
+            resumePreview.innerHTML = html;
+            resumePreview.className = `resume-content ${template}`;
+        }
+
+        function generateTemplate1(data) {
+            return `
+                <div class="resume-header">
+                    <h1>${data.name || 'Your Name'}</h1>
+                    <p class="job-title-preview">${data.jobTitle || 'Job Title'}</p>
+                    <div class="contact-info">
+                        <span>${data.phone}</span>
+                        ${data.phone && data.email ? '<span>&bull;</span>' : ''}
+                        <span>${data.email}</span>
+                        ${(data.phone || data.email) && data.linkedin ? '<span>&bull;</span>' : ''}
+                        <span>${data.linkedin}</span>
+                    </div>
+                </div>
+                <div class="resume-section">
+                    <h2>Summary</h2>
+                    <p class="summary">${data.summary.replace(/\n/g, '<br>')}</p>
+                </div>
+                <div class="resume-section">
+                    <h2>Experience</h2>
+                    ${data.experience.map(exp => `
+                        <div class="job">
+                            <h3>${exp.company}<span class="job-title">${exp.role}</span></h3>
+                            <p class="date">${exp.dates}</p>
+                            <ul>${exp.desc}</ul>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="resume-section">
+                    <h2>Education</h2>
+                    ${data.education.map(edu => `
+                        <div class="school">
+                            <h3>${edu.school}<span class="job-title">${edu.degree}</span></h3>
+                            <p class="date">${edu.dates}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="resume-section">
+                    <h2>Skills</h2>
+                    <p class="skills">${data.skills.join(', ')}</p>
+                </div>
+            `;
+        }
+        
+        function generateTemplate2(data) {
+             return `
+                <div class="main-content">
+                    <div class="resume-header">
+                        <h1>${data.name || 'Your Name'}</h1>
+                        <p class="job-title-preview">${data.jobTitle || 'Job Title'}</p>
+                    </div>
+                    <div class="resume-section">
+                        <h2>Summary</h2>
+                        <p class="summary">${data.summary.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    <div class="resume-section">
+                        <h2>Experience</h2>
+                        ${data.experience.map(exp => `
+                            <div class="job">
+                                <h3>${exp.company}<span class="job-title">${exp.role}</span></h3>
+                                <p class="date">${exp.dates}</p>
+                                <ul>${exp.desc}</ul>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="sidebar">
+                    <div class="resume-section">
+                        <h2>Contact</h2>
+                        <p>${data.phone}<br>${data.email}<br>${data.linkedin}</p>
+                    </div>
+                    <div class="resume-section">
+                        <h2>Education</h2>
+                        ${data.education.map(edu => `
+                            <div class="school">
+                                <h3>${edu.school}</h3>
+                                <p>${edu.degree}</p>
+                                <p class="date">${edu.dates}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="resume-section">
+                        <h2>Skills</h2>
+                        <p class="skills">${data.skills.join('<br>')}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generatePDF() {
+            const element = document.getElementById('resume-preview');
+            const name = document.getElementById('name').value || 'resume';
+            const filename = `${name.replace(/\s/g, '_')}_Resume.pdf`;
+            
+            const opt = {
+              margin:       0,
+              filename:     filename,
+              image:        { type: 'jpeg', quality: 0.98 },
+              html2canvas:  { scale: 4, letterRendering: true, useCORS: true }, // Higher scale for better quality
+              jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // New Promise-based usage:
+            html2pdf().set(opt).from(element).save();
+        }
+
+    </script>
+</body>
+</html>

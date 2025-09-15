@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post | CareerAI</title> <!-- Title will be updated by JS -->
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00BFFF; --dark-color: #0d1117; --card-color: #161b22;
+            --border-color: rgba(255, 255, 255, 0.1); --text-color: #c9d1d9;
+            --text-color-darker: #8b949e; --font-family: 'Inter', sans-serif; --font-serif: 'Lora', serif;
+        }
+        body { font-family: var(--font-family); margin: 0; background-color: var(--dark-color); color: var(--text-color); }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+        .navbar { padding: 1rem 0; background: rgba(13, 17, 23, 0.7); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
+        .navbar .container { max-width:1200px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: #fff; }
+        .navbar .nav-links { list-style: none; display: flex; gap: 2.5rem; margin: 0; }
+        .navbar .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 600; transition: color 0.3s ease; }
+        .navbar .nav-links a:hover { color: var(--primary-color); }
+
+        /* Single Post Styles */
+        .post-header {
+            text-align: center;
+            padding: 4rem 0 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+        .post-category { color: var(--primary-color); font-weight: 600; text-transform: uppercase; margin-bottom: 1rem; }
+        .post-header h1 { font-family: var(--font-serif); font-size: 3rem; color: #fff; margin: 0 0 1rem 0; line-height: 1.2; }
+        .post-meta { color: var(--text-color-darker); }
+
+        .post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .post-content p, .post-content ul, .post-content ol { margin-bottom: 1.5rem; }
+        .post-content h3 { font-family: var(--font-serif); color: #fff; font-size: 1.8rem; margin: 2.5rem 0 1rem 0; }
+        .post-content a { color: var(--primary-color); text-decoration: none; }
+        .post-content a:hover { text-decoration: underline; }
+        .post-content blockquote {
+            border-left: 3px solid var(--primary-color);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--text-color-darker);
+        }
+        .post-content ul li, .post-content ol li { margin-bottom: 0.5rem; }
+        
+        .back-to-blog {
+            display: inline-block;
+            margin: 4rem 0;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">CareerAI</a>
+            <ul class="nav-links">
+                <li><a href="free_courseplan.html">Free Courses</a></li>
+                <li><a href="resume.html">Resume Builder</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container" id="post-container">
+        <!-- Full post content will be injected here -->
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPost();
+        });
+
+        async function loadPost() {
+            const container = document.getElementById('post-container');
+            
+            // 1. Get the 'slug' from the URL (e.g., ?slug=ace-the-ats)
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('slug');
+
+            if (!slug) {
+                container.innerHTML = "<p>Error: No post specified.</p>";
+                return;
+            }
+
+            try {
+                // 2. Fetch ALL posts
+                const response = await fetch('blog_posts.json');
+                const posts = await response.json();
+
+                // 3. Find the specific post that matches the slug
+                const post = posts.find(p => p.slug === slug);
+
+                if (!post) {
+                    container.innerHTML = "<p>Error: Post not found.</p>";
+                    return;
+                }
+
+                // 4. Update the page title
+                document.title = `${post.title} | CareerAI Blog`;
+
+                // 5. Inject the post's HTML into the container
+                container.innerHTML = `
+                    <header class="post-header">
+                        <div class="post-category">${post.category}</div>
+                        <h1>${post.title}</h1>
+                        <div class="post-meta">
+                            <span>By ${post.author}</span> | <span>${post.date}</span>
+                        </div>
+                    </header>
+                    <article class="post-content">
+                        ${post.content}
+                    </article>
+                    <a href="blog.html" class="back-to-blog">&larr; Back to All Posts</a>
+                `;
+
+            } catch (error) {
+                console.error("Failed to load post:", error);
+                container.innerHTML = `<p style="color: #ff4d4d;">Failed to load the article.</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

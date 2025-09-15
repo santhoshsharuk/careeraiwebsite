@@ -1,0 +1,277 @@
+/* --- The Career Blueprint Theme --- */
+
+/* 1. Variables & Global Styles */
+:root {
+    --primary-color: #00BFFF; /* Electric Cyan */
+    --dark-color: #0d1117; /* Deep Charcoal/Navy */
+    --card-color: #161b22; /* Slightly Lighter Card Background */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-color: #c9d1d9; /* Off-white for readability */
+    --text-color-darker: #8b949e;
+    --font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    line-height: 1.7;
+    background-color: var(--dark-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 2. Navigation Bar (Glassmorphism) */
+.navbar {
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(13, 17, 23, 0.7); /* Semi-transparent background */
+    backdrop-filter: blur(10px); /* The glass effect */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    margin: 0;
+}
+
+.navbar .nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.navbar .nav-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* 3. Buttons (Upgraded with Glow Effect) */
+.btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--dark-color);
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.6);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--card-color);
+    border-color: var(--primary-color);
+}
+
+.btn-large {
+    font-size: 1.1rem;
+    padding: 1rem 2.5rem;
+}
+
+/* 4. Hero Section */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#p5-canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background-color: var(--dark-color);
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+    z-index: 1;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    color: var(--text-color);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* 5. Upgraded Features Section */
+.features-section {
+    padding: 6rem 0;
+    text-align: left;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.section-title span {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.section-title h2 {
+    font-size: 2.8rem;
+    color: #fff;
+    margin: 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.feature-card {
+    background: var(--card-color);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 191, 255, 0.5);
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--dark-color);
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+    color: var(--text-color-darker);
+}
+
+/* 6. Launching Soon Section */
+.launching-soon {
+    background-color: var(--dark-color);
+    padding: 6rem 0;
+}
+
+.launch-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.launch-image, .launch-text { flex: 1; }
+.launch-text .section-title { text-align: left; margin-bottom: 1.5rem; }
+.launch-text .section-title h2 { font-size: 2.5rem; }
+
+
+.waitlist-form {
+    margin-top: 2rem;
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    background: var(--dark-color);
+    padding: 5px;
+}
+
+.waitlist-form input {
+    flex-grow: 1;
+    padding: 0.8rem 1.2rem;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.waitlist-form input:focus {
+    outline: none;
+}
+.launch-image img {
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}

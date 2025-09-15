@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "slug": "ace-the-ats-resume-guide",
+    "title": "The Ultimate Guide to Beating Applicant Tracking Systems (ATS)",
+    "author": "Jane Doe, Career Expert",
+    "date": "2025-09-14",
+    "category": "Resume Writing",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=ATS+Guide",
+    "excerpt": "Did you know that over 90% of large companies use an ATS to screen resumes? Learn how to format your resume and use keywords to get seen by a human.",
+    "content": "<p>Did you know that over 90% of large companies use an Applicant Tracking System (ATS) to screen resumes? This means a robot is likely the first 'recruiter' to read your application. If your resume isn't formatted correctly, it might be rejected before a human ever sees it. This guide will walk you through the essential steps to create an ATS-friendly resume.</p><h3>1. Use a Clean and Simple Format</h3><p>Fancy graphics, columns, and tables can confuse an ATS. Stick to a clean, single-column layout with standard fonts like Arial, Calibri, or Times New Roman. Use standard section headers like 'Work Experience', 'Education', and 'Skills'.</p><h3>2. Optimize with Keywords</h3><p>An ATS scans for keywords from the job description. Carefully read the job posting and identify key skills and qualifications. Weave these exact keywords naturally into your resume, especially in your 'Skills' and 'Work Experience' sections.</p><blockquote>Don't just stuff keywords. Context is important. For example, instead of just listing 'Project Management', describe a time you successfully managed a project.</blockquote><h3>3. Use Standard File Types</h3><p>Unless the application specifies otherwise, submit your resume as a .docx or .pdf file. These are the most universally accepted formats and are easily parsed by most modern ATS software.</p><p>By following these simple rules, you can dramatically increase your chances of passing the initial automated screening and landing your resume in the hands of a hiring manager.</p>"
+  },
+  {
+    "id": 2,
+    "slug": "star-method-interview",
+    "title": "How to Master the STAR Method for Behavioral Interviews",
+    "author": "John Smith, Hiring Manager",
+    "date": "2025-09-10",
+    "category": "Interview Tips",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=STAR+Method",
+    "excerpt": "Behavioral questions like 'Tell me about a time when...' can be tough. The STAR method is a simple yet powerful framework to structure your answers perfectly.",
+    "content": "<p>The STAR method is a technique for answering behavioral interview questions. It provides a simple framework to tell a meaningful story about your professional experience.</p><h3>What does STAR stand for?</h3><ul><li><strong>S - Situation:</strong> Describe the context. Where were you? What was the project?</li><li><strong>T - Task:</strong> What was your specific responsibility or goal in that situation?</li><li><strong>A - Action:</strong> What specific steps did you take to address the task? Use 'I' statements to focus on your contribution.</li><li><strong>R - Result:</strong> What was the outcome of your actions? Quantify your results whenever possible (e.g., 'increased efficiency by 15%').</li></ul><p>By preparing a few stories using this framework, you can confidently answer any behavioral question thrown your way.</p>"
+  },
+  {
+    "id": 3,
+    "slug": "linkedin-profile-optimization",
+    "title": "5 Simple Steps to Optimize Your LinkedIn Profile",
+    "author": "Emily White, Digital Marketer",
+    "date": "2025-09-05",
+    "category": "Career Growth",
+    "thumbnail": "https://via.placeholder.com/400x225/161b22/FFFFFF?text=LinkedIn+Tips",
+    "excerpt": "Your LinkedIn profile is your digital first impression. Learn five actionable steps you can take today to attract recruiters and build your professional brand.",
+    "content": "<p>Your LinkedIn profile is more than just an online resume. It's a powerful branding and networking tool. Here are five tips to make it shine:</p><ol><li><strong>Professional Headshot:</strong> Use a clear, high-quality photo where you look friendly and professional.</li><li><strong>Keyword-Rich Headline:</strong> Don't just put your job title. Use keywords that describe your expertise and what you do (e.g., 'Software Engineer | Full-Stack Web Development | JavaScript & Python').</li><li><strong>Compelling Summary:</strong> Write a summary in the first person that tells your professional story and highlights your key achievements.</li><li><strong>Request Recommendations:</strong> Ask past colleagues or managers for recommendations. They provide powerful social proof of your skills.</li><li><strong>Be Active:</strong> Share relevant articles, comment on posts in your industry, and engage with your network.</li></ol>"
+  }
+]
